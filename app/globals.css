@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@import "@solana/wallet-adapter-react-ui/styles.css";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens for dark trading tool theme with purple accents */
+  --background: oklch(0 0 0); /* Pure black background */
+  --foreground: oklch(1 0 0); /* White text */
+  --card: oklch(0.118 0 0); /* Dark gray cards (#1E1E1E) */
+  --card-foreground: oklch(1 0 0); /* White text on cards */
+  --popover: oklch(0.118 0 0); /* Dark gray popovers */
+  --popover-foreground: oklch(1 0 0); /* White text on popovers */
+  --primary: oklch(0.294 0.196 302.71); /* Indigo primary (#4B0082) */
+  --primary-foreground: oklch(1 0 0); /* White text on primary */
+  --secondary: oklch(0.627 0.265 303.9); /* Purple accent (#A020F0) */
+  --secondary-foreground: oklch(1 0 0); /* White text on secondary */
+  --muted: oklch(0.49 0 0); /* Muted gray (#7D7D7D) */
+  --muted-foreground: oklch(1 0 0); /* White text on muted */
+  --accent: oklch(0.627 0.265 303.9); /* Purple accent */
+  --accent-foreground: oklch(1 0 0); /* White text on accent */
+  --destructive: oklch(0.577 0.245 27.325); /* Red for destructive actions */
+  --destructive-foreground: oklch(1 0 0); /* White text on destructive */
+  --border: oklch(0.243 0 0); /* Dark border (#3E3E3E) */
+  --input: oklch(0.118 0 0); /* Dark input background */
+  --ring: oklch(0.627 0.265 303.9); /* Purple focus ring */
+  --chart-1: oklch(0.294 0.196 302.71); /* Primary indigo for charts */
+  --chart-2: oklch(0.627 0.265 303.9); /* Purple for charts */
+  --chart-3: oklch(1 0 0); /* White for charts */
+  --chart-4: oklch(0.49 0 0); /* Muted gray for charts */
+  --chart-5: oklch(0.118 0 0); /* Dark gray for charts */
+  --radius: 0.5rem; /* Rounded corners */
+  --sidebar: oklch(0.118 0 0); /* Dark sidebar */
+  --sidebar-foreground: oklch(1 0 0); /* White sidebar text */
+  --sidebar-primary: oklch(0.294 0.196 302.71); /* Indigo sidebar primary */
+  --sidebar-primary-foreground: oklch(1 0 0); /* White text */
+  --sidebar-accent: oklch(0.627 0.265 303.9); /* Purple sidebar accent */
+  --sidebar-accent-foreground: oklch(1 0 0); /* White text */
+  --sidebar-border: oklch(0.243 0 0); /* Dark sidebar border */
+  --sidebar-ring: oklch(0.627 0.265 303.9); /* Purple sidebar focus ring */
+}
+
+.dark {
+  /* Dark mode uses same values as root for consistent dark theme */
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.118 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.118 0 0);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(0.294 0.196 302.71);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.627 0.265 303.9);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.49 0 0);
+  --muted-foreground: oklch(1 0 0);
+  --accent: oklch(0.627 0.265 303.9);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.243 0 0);
+  --input: oklch(0.118 0 0);
+  --ring: oklch(0.627 0.265 303.9);
+  --chart-1: oklch(0.294 0.196 302.71);
+  --chart-2: oklch(0.627 0.265 303.9);
+  --chart-3: oklch(1 0 0);
+  --chart-4: oklch(0.49 0 0);
+  --chart-5: oklch(0.118 0 0);
+  --sidebar: oklch(0.118 0 0);
+  --sidebar-foreground: oklch(1 0 0);
+  --sidebar-primary: oklch(0.294 0.196 302.71);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.627 0.265 303.9);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.243 0 0);
+  --sidebar-ring: oklch(0.627 0.265 303.9);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Strong overrides for wallet adapter components */
+.wallet-adapter-button,
+.wallet-adapter-button-trigger,
+button[class*="wallet-adapter"] {
+  background-color: oklch(0.294 0.196 302.71) !important; /* Primary indigo */
+  color: oklch(1 0 0) !important; /* White text */
+  border: none !important;
+}
+
+.wallet-adapter-button:not([disabled]):hover,
+.wallet-adapter-button-trigger:hover,
+button[class*="wallet-adapter"]:hover {
+  background-color: oklch(0.627 0.265 303.9) !important; /* Purple hover */
+  color: oklch(1 0 0) !important;
+}
+
+.wallet-adapter-dropdown,
+.wallet-adapter-dropdown-list,
+div[class*="wallet-adapter-dropdown"] {
+  background-color: oklch(0.294 0.196 302.71) !important;
+  border: 1px solid oklch(0.627 0.265 303.9) !important;
+  color: oklch(1 0 0) !important;
+}
+
+.wallet-adapter-dropdown-list-item,
+.wallet-adapter-dropdown li,
+li[class*="wallet-adapter"] {
+  background-color: oklch(0.294 0.196 302.71) !important;
+  color: oklch(1 0 0) !important;
+  border: none !important;
+}
+
+.wallet-adapter-dropdown-list-item:hover,
+.wallet-adapter-dropdown li:hover,
+li[class*="wallet-adapter"]:hover {
+  background-color: oklch(0.627 0.265 303.9) !important;
+  color: oklch(1 0 0) !important;
+}
+
+/* Additional specific targeting */
+[class*="wallet-adapter"] {
+  color: oklch(1 0 0) !important;
+}
+
+[class*="wallet-adapter"]:hover {
+  color: oklch(1 0 0) !important;
+}
+
+/* Target any button or li elements within wallet components */
+.wallet-adapter-modal button,
+.wallet-adapter-modal li,
+div[class*="wallet"] button,
+div[class*="wallet"] li {
+  background-color: oklch(0.294 0.196 302.71) !important;
+  color: oklch(1 0 0) !important;
+}
+
+.wallet-adapter-modal button:hover,
+.wallet-adapter-modal li:hover,
+div[class*="wallet"] button:hover,
+div[class*="wallet"] li:hover {
+  background-color: oklch(0.627 0.265 303.9) !important;
+  color: oklch(1 0 0) !important;
+}
+
+/* Adding specific overrides for custom donation buttons */
+.donation-button {
+  background-color: oklch(0.294 0.196 302.71) !important;
+  color: oklch(1 0 0) !important;
+  border: none !important;
+}
+
+.donation-button:disabled {
+  background-color: oklch(0.294 0.196 302.71) !important;
+  color: oklch(1 0 0) !important;
+  opacity: 0.75 !important;
+}
+
+.donation-button:hover:not(:disabled) {
+  background-color: oklch(0.627 0.265 303.9) !important;
+  color: oklch(1 0 0) !important;
+}
